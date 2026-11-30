@@ -54,6 +54,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
+      # --- ВСТАВИТЬ ВОТ ЭТО ---
+      - name: Set lower case image name
+        run: |
+          echo "IMAGE_NAME=ghcr.io/$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')/myapp" >> $GITHUB_ENV
+      # ------------------------
+      
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
@@ -66,4 +72,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}/myapp:latest
+          tags: ${{ env.IMAGE_NAME }}:latest # <-- ЗАМЕНИТЬ СТРОКУ tags НА ЭТУ
