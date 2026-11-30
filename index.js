@@ -1,1 +1,1 @@
-﻿console.log("Hello from CI practice!");
+﻿console.log("Hello from develop branch! CI is awesome!");
